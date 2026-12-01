@@ -9,7 +9,7 @@
 ![node](https://img.shields.io/badge/node-22%2B-43853d)
 ![deps](https://img.shields.io/badge/dependencies-0-blue)
 
-[🎮 在线试玩](#) · [📄 项目介绍页](#) · [⚡ 快速开始](#快速开始) · [🧪 实测结果](#实测结果)
+[🎮 在线试玩](https://lx745-745.github.io/naiwa-vs-defense/dist/) · [📄 项目介绍页](https://lx745-745.github.io/naiwa-vs-defense/) · [⚡ 快速开始](#快速开始) · [🧪 实测结果](#实测结果)
 
 </div>
 
