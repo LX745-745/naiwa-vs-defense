@@ -1,0 +1,14 @@
+{
+  "name": "naiwa-vs-defense",
+  "version": "0.9.16",
+  "private": true,
+  "type": "module",
+  "description": "奶娃大战僵尸 · 草坪试炼 — 原生 Canvas 2D 的网页塔防二创，九关十八种植物",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "playtest": "node scripts/playtest.mjs",
+    "test": "node tests/run.mjs",
+    "balance": "node tests/balance.mjs",
+    "check": "node --check dist/js/core.mjs && node --check dist/js/render.mjs && node --check dist/js/plant-motion.mjs && node --check dist/js/plant-actions.mjs && node --check dist/js/burst-art.mjs && node --check dist/js/app.mjs && node --check dist/js/state.mjs && node --check dist/js/audio.mjs && node --check dist/js/scene.mjs && node --check dist/js/expansion.mjs && node --check dist/js/arena-art.mjs && node --check scripts/playtest.mjs"
+  }
+}

@@ -1,0 +1,371 @@
+{
+  "copyright": "Original Plants vs. Zombies artwork and sound: PopCap Games / EA. Custom plants and dog: user-approved materials.",
+  "geometry_reference": "https://github.com/ruslan831/PlantsVsZombies-decompilation/blob/master/GameConstants.h",
+  "files": [
+    {
+      "file": "assets/classic/audio/awooga.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/awooga.ogg",
+      "sha256": "f9a76ef072c9f01a305b250372a229b91bd0d40172fb2108ee9543a161c756b6"
+    },
+    {
+      "file": "assets/classic/audio/buttonclick.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/buttonclick.ogg",
+      "sha256": "f1778732c9e2658818b200d1b200aec7abf8cb9381d6254760fc2590ec4ba38a"
+    },
+    {
+      "file": "assets/classic/audio/chomp.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/chomp.ogg",
+      "sha256": "ec7c8b798bec182251011fc61c744474e7f263193ba92d2153bcb0cf8ff41c42"
+    },
+    {
+      "file": "assets/classic/audio/finalwave.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/finalwave.ogg",
+      "sha256": "dbd31b6ddef6a6ae73b3d4930fc7becea757c525c8b6cfa4ee89cc182f156f84"
+    },
+    {
+      "file": "assets/classic/audio/gravebutton.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/gravebutton.ogg",
+      "sha256": "9c6d436f964d0b9e77ac897140a75e238c11523bdab7b55a6e7e4a7642069c9a"
+    },
+    {
+      "file": "assets/classic/audio/hugewave.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/hugewave.ogg",
+      "sha256": "25d0f77f65f1cf141efbae4ddadbf9b8c6320f7d9cf26818745287da78882b04"
+    },
+    {
+      "file": "assets/classic/audio/lawnmower.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/lawnmower.ogg",
+      "sha256": "6ebe3285d8d44e0b7b7309803876224abe2b8ee2c9daa870224b31fe27fe67e7"
+    },
+    {
+      "file": "assets/classic/audio/losemusic.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/losemusic.ogg",
+      "sha256": "cc947d504e376d74e2b014ddea83906d566fc5d0485125b46e7867a420eb7103"
+    },
+    {
+      "file": "assets/classic/audio/plant.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/plant.ogg",
+      "sha256": "1a2067fb16914b6bded36be4c014b3f1e097aaddf2a48803d3cd68319316e5f9"
+    },
+    {
+      "file": "assets/classic/audio/points.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/points.ogg",
+      "sha256": "99bbe6f2f1e782f2f31c26e547a22a45665e6c1ef279e58a384209bdac7c0b1f"
+    },
+    {
+      "file": "assets/classic/audio/potato_mine.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/potato_mine.ogg",
+      "sha256": "e25852420ba0e38e42b7a14e55de718dafbed38c2390a2cc525bcc99efb4a781"
+    },
+    {
+      "file": "assets/classic/audio/seedlift.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/seedlift.ogg",
+      "sha256": "3629106bbd039ddbe83747b6f9ffe50fef242fb2305e2d8755ad8a57388855fe"
+    },
+    {
+      "file": "assets/classic/audio/splat.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/splat.ogg",
+      "sha256": "a272d645ee67d775762bb7296941a06065b93523b947881466c9d16683bd436e"
+    },
+    {
+      "file": "assets/classic/audio/throw.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/throw.ogg",
+      "sha256": "d9858cbac3a300fe65e12f50526cbd5f015c4917ab31468f3c10ee988370915d"
+    },
+    {
+      "file": "assets/classic/audio/winmusic.ogg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/sounds/winmusic.ogg",
+      "sha256": "cf617fd050e2fbb44da690d2890308c6fdc715f4800302cc1f9a265be736fe36"
+    },
+    {
+      "file": "assets/classic/background1.jpg",
+      "source": "https://raw.githubusercontent.com/ruslan831/PlantsVsZombies-decompilation/master/images/background1.jpg",
+      "sha256": "ad2100045025a71343277d9ab13bbdb69126132f8482e14987ab2c4f4729dbbc"
+    },
+    {
+      "file": "assets/classic/dialog_bottomleft.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_bottomleft.png",
+      "sha256": "f2015b45a065845ff232d7f375b7e1ba20bb3b60db6a46531af485f854ba002a"
+    },
+    {
+      "file": "assets/classic/dialog_bottommiddle.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_bottommiddle.png",
+      "sha256": "4692c646da5d62c502ef6e11452bee90661960c1b8669b90f3b5116d8bd6897b"
+    },
+    {
+      "file": "assets/classic/dialog_bottomright.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_bottomright.png",
+      "sha256": "d9b9161f554e9874a23d4775b951f7346c038fc6d494b83f9d3801fa67a95afc"
+    },
+    {
+      "file": "assets/classic/dialog_centerleft.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_centerleft.png",
+      "sha256": "1d6ad2264bf8d0a02edc4334925da135d7f27b824261c6b4c105b56c57a7809f"
+    },
+    {
+      "file": "assets/classic/dialog_centermiddle.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_centermiddle.png",
+      "sha256": "1d6a8644e40a5be76033b2fb2eee52f18d722ea95b9a3253942d6d10b5ef8fe2"
+    },
+    {
+      "file": "assets/classic/dialog_centerright.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_centerright.png",
+      "sha256": "d3d076140cc0a15dba78abf6c2ff53a934a1ce0b95e4e3c1f71717acb000f562"
+    },
+    {
+      "file": "assets/classic/dialog_header.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_header.png",
+      "sha256": "89a4406305a92930ef6c10b96cfa0e3f179b0eb99a9936285375ff1fcb5eee69"
+    },
+    {
+      "file": "assets/classic/dialog_topleft.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_topleft.png",
+      "sha256": "7d293879c0a665c128ac84842399471b0263dbf98953a6da6e71247a80c4fbd4"
+    },
+    {
+      "file": "assets/classic/dialog_topmiddle.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_topmiddle.png",
+      "sha256": "91473166c6ee151f1cf1d93eae191e37f267dca8eca423416458378b0d204ba5"
+    },
+    {
+      "file": "assets/classic/dialog_topright.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/dialog_topright.png",
+      "sha256": "83a4f1c879119334e66c221a734f0446d642ff4f38b6868d37ce850b1f5195d7"
+    },
+    {
+      "file": "assets/classic/FlagMeter.png",
+      "source": "https://raw.githubusercontent.com/ruslan831/PlantsVsZombies-decompilation/master/images/FlagMeter.png",
+      "sha256": "ec31f8608d02e0c4046f3a7531f00134d65a2f5ead1ffb50f58a96987e85ebd9"
+    },
+    {
+      "file": "assets/classic/FlagMeterParts.png",
+      "source": "https://raw.githubusercontent.com/ruslan831/PlantsVsZombies-decompilation/master/images/FlagMeterParts.png",
+      "sha256": "b81c516e311bd859b02e71d3e1b18596c7f19908e4ed521d3802ed2da6bda2f4"
+    },
+    {
+      "file": "assets/classic/options_backtogamebutton0.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/options_backtogamebutton0.png",
+      "sha256": "b209a9e3a4aa10aa26dc9b9d0a45657403a8aa2c66782882b0c24575f067472d"
+    },
+    {
+      "file": "assets/classic/options_menuback.jpg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/options_menuback.jpg",
+      "sha256": "f5f9c8b4eb374636a7124108cbf85356746f6f07fdaa955e31d8479f441a9fd6"
+    },
+    {
+      "file": "assets/classic/options_menuback_.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/images/options_menuback_.png",
+      "sha256": "a5341f98c89c483bd360add698ba40f3e090c57f11db8dd8591952cd15437c16"
+    },
+    {
+      "file": "assets/classic/ProjectilePea.png",
+      "source": "https://raw.githubusercontent.com/ruslan831/PlantsVsZombies-decompilation/master/images/ProjectilePea.png",
+      "sha256": "24a9be5e2db62312ba359b15c367b8a8fb6d1764e4af3a221d178622bea7caa9"
+    },
+    {
+      "file": "assets/classic/SeedBank.png",
+      "source": "https://raw.githubusercontent.com/ruslan831/PlantsVsZombies-decompilation/master/images/SeedBank.png",
+      "sha256": "6313852cc2b66226a3f112f3077639a75b3714a4f6a6da9c2d4c45a4b55e7fdc"
+    },
+    {
+      "file": "assets/classic/SeedPacket_Larger.png",
+      "source": "https://raw.githubusercontent.com/ruslan831/PlantsVsZombies-decompilation/master/images/SeedPacket_Larger.png",
+      "sha256": "b7363c278458446477fe2cd68e6da8aec5fc79daac0d99db0053b028cf68675c"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_Adventure_button.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_Adventure_button.png",
+      "sha256": "5bff8d37ec7144222a1e3f1c7fca0e32ddfbeecf14408c26f1935553ba5ff473"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_BG.jpg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_BG.jpg",
+      "sha256": "cef6e49d1691c08ce828d2e6124dfe50cf883f4a00ec5ccf0bdc0d9d242858ee"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_BG_Center.jpg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_BG_Center.jpg",
+      "sha256": "36b55e0219fd76827061e1c74fcf2a61f08bbd6ce0473546e48917079a78b8c2"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_BG_Center_.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_BG_Center_.png",
+      "sha256": "e3c0bd8d668474870a5eb4399476c0a598b0b93c881c5e7286b56bf3f50426d6"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_BG_Left.jpg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_BG_Left.jpg",
+      "sha256": "fb6dc3993099f569402bf374fbe713220e124dd7d63db367a7be79bce862e518"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_BG_Left_.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_BG_Left_.png",
+      "sha256": "ad869bde2e512987dcd850326241b3ff14c30446919ce0fe9d84181f9db26bff"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_BG_Right.jpg",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_BG_Right.jpg",
+      "sha256": "c3a69cac3faa2bd07fad6e8d80995903537de1460d4989e4024e9fcad42b5bc8"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_BG_Right_.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_BG_Right_.png",
+      "sha256": "80ef844737f94e4f1d1825eadab5e0e099bc0c20687f7a266c5944aa5e14417d"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_Challenges_button.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_Challenges_button.png",
+      "sha256": "183221555db7c63967d1b124b86bb0bb10546423825d844258576c2d615cf60f"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_Leaves.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_Leaves.png",
+      "sha256": "59c3acf19b8c9e4cca7a93d97689764030e102124efae09b247af9510c0d185d"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_Survival_button.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_Survival_button.png",
+      "sha256": "c548c0481a6ec1af88c6fa081e2dd75a33bd1420d653f429640ec7f406010f32"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_Vasebreaker_button.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_Vasebreaker_button.png",
+      "sha256": "feead5437cdd73fdd031da3db61a151c710dda21ba4099592dffbaaf80911e21"
+    },
+    {
+      "file": "assets/classic/SelectorScreen_WoodSign1.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/SelectorScreen_WoodSign1.png",
+      "sha256": "f31748550b8db4eb2c6f206d7ef03448bb6581d68ded19b30c8b7c5276db2cbc"
+    },
+    {
+      "file": "assets/classic/Shovel.png",
+      "source": "https://raw.githubusercontent.com/ruslan831/PlantsVsZombies-decompilation/master/images/Shovel.png",
+      "sha256": "42c6b93d91a1d4ace901413c0306d9c22d644ec177a7d9189f420ab94f676700"
+    },
+    {
+      "file": "assets/classic/ShovelBank.png",
+      "source": "https://raw.githubusercontent.com/ruslan831/PlantsVsZombies-decompilation/master/images/ShovelBank.png",
+      "sha256": "b374366cb607966ab11329fddea3debf695eb60bb3f387b67d918b73748f09dd"
+    },
+    {
+      "file": "assets/classic/Sun.gif",
+      "source": "https://raw.githubusercontent.com/jiangnangame/New-Plants-vs-Zombies-JavaScript/master/images/interface/Sun.gif",
+      "sha256": "a9d4a6e9f5cdef688c7e4d0708b74eda3742a108fcc51d03a7a47cd657916f12"
+    },
+    {
+      "file": "assets/classic/zombie-animation.json",
+      "source": "Derived animation data from FregD156/PvZ_Assets/reanim/Zombie.reanim",
+      "sha256": "5186eeee97ca6f9df22b17f71dd6192c26d4858169ff7b9b920815f9ea60c6a8"
+    },
+    {
+      "file": "assets/classic/Zombie_body.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_body.png",
+      "sha256": "5ff3377439a0d05b32f08d0885ae89efe1025ed15a294e241df042b860daf062"
+    },
+    {
+      "file": "assets/classic/Zombie_bucket1.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_bucket1.png",
+      "sha256": "114e0e1fb2b07943ff7508fbbb65e42dfb3f5b2e4a3ec04a7078eb4042258aa2"
+    },
+    {
+      "file": "assets/classic/Zombie_cone1.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_cone1.png",
+      "sha256": "7056e4535348f06ee1b507adf0b98c8465117d6d41a55b3265e2856fa19f799e"
+    },
+    {
+      "file": "assets/classic/Zombie_hair.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_hair.png",
+      "sha256": "4859a84d14204372176ae1b866a2ceb1d60dae330664dcd3276f536399e16302"
+    },
+    {
+      "file": "assets/classic/Zombie_head.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_head.png",
+      "sha256": "2d10d22a0ec751a2fe8f7b0e2ecbbe4cb0a8dd729983d717e9d199d0ef243b7f"
+    },
+    {
+      "file": "assets/classic/Zombie_innerarm_hand.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_innerarm_hand.png",
+      "sha256": "eacfea3d9742212265adcbc836f50a3cc793adfd0e5c94f3bba402eaccc2eb27"
+    },
+    {
+      "file": "assets/classic/Zombie_innerarm_lower.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_innerarm_lower.png",
+      "sha256": "4125e60261c204d30892a33a165459b3ae2c0e1e27864090a2f9d7418238700b"
+    },
+    {
+      "file": "assets/classic/Zombie_innerarm_upper.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_innerarm_upper.png",
+      "sha256": "b08aa8e15d78f3cdd27cabd68a196290c014a2d87cc422800f1861832b1cce73"
+    },
+    {
+      "file": "assets/classic/Zombie_innerleg_foot.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_innerleg_foot.png",
+      "sha256": "1b445629651cbaf8d38057549eed992fa1652d8fba842666ea9ec2b842714aa5"
+    },
+    {
+      "file": "assets/classic/Zombie_innerleg_lower.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_innerleg_lower.png",
+      "sha256": "3a2d8d78116e42dfc922fe281952496121cbf967afaba6fbf436a57f36309858"
+    },
+    {
+      "file": "assets/classic/Zombie_innerleg_upper.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_innerleg_upper.png",
+      "sha256": "2797b7dcc848053d81538796a8ed8d7f5fc0ec9fc25896c03c25231542df1737"
+    },
+    {
+      "file": "assets/classic/Zombie_jaw.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_jaw.png",
+      "sha256": "8026b63666b7a8d55a8ce7e814b8a74a4ede41a66757649ee12f6f1d752c7f8a"
+    },
+    {
+      "file": "assets/classic/Zombie_neck.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_neck.png",
+      "sha256": "c0ba5eedb24968243252c64547a9d58c9fac3fcf0dea58ade2d740e006f843a6"
+    },
+    {
+      "file": "assets/classic/Zombie_outerarm_hand.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_outerarm_hand.png",
+      "sha256": "38d1cc623572801abda48b607f969bb56736a7ae24c8bdddd663ab5365b4fb3f"
+    },
+    {
+      "file": "assets/classic/Zombie_outerarm_hand2.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_outerarm_hand2.png",
+      "sha256": "9d177417e5b648f9f429bd4d023a31819227b419b4400656b22928511915c838"
+    },
+    {
+      "file": "assets/classic/Zombie_outerarm_lower.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_outerarm_lower.png",
+      "sha256": "d1b063175ff60bfcb3b1292803ec8fc84d357bb2183fa7f49c78d915a453d2de"
+    },
+    {
+      "file": "assets/classic/Zombie_outerarm_upper.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_outerarm_upper.png",
+      "sha256": "2e1b7890686be0a0ac695dc9df8c6da3b9130f30faf3fbfc645f389af1202adb"
+    },
+    {
+      "file": "assets/classic/Zombie_outerleg_foot.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_outerleg_foot.png",
+      "sha256": "e73ab524eba839a123ffb3fbe8e975c592df983ff48d8841e8f0fb15a871ce91"
+    },
+    {
+      "file": "assets/classic/Zombie_outerleg_lower.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_outerleg_lower.png",
+      "sha256": "a58af1e818525dfc78126aae7d055c972e8807439b18dd577b5134b799c68e48"
+    },
+    {
+      "file": "assets/classic/Zombie_outerleg_upper.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_outerleg_upper.png",
+      "sha256": "16eb118d184db30f21b898d2547043c60cfb1019b9c0993592943665deeaea7b"
+    },
+    {
+      "file": "assets/classic/Zombie_tie.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_tie.png",
+      "sha256": "7088edcdd3b4d7a34221f1f6a18b684fac2d6bc8f9cb912043ffffb41a22a781"
+    },
+    {
+      "file": "assets/classic/Zombie_tongue.png",
+      "source": "https://raw.githubusercontent.com/FregD156/PvZ_Assets/main/reanim/Zombie_tongue.png",
+      "sha256": "c8ba2373f24597e443b1e02932e40328c70df14620b320158e38e94af06d677e"
+    }
+  ]
+}

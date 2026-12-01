@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#243a28">
+  <meta name="description" content="奶娃大战僵尸：保留原图抽象形象的五路草坪塔防。种下奶葵、安排奶豆射手，让奶狗守住最后一道防线。">
+  <title>奶娃大战僵尸 · 草坪试炼</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='34' rx='23' ry='28' fill='%23e5be61'/%3E%3Ccircle cx='23' cy='30' r='5' fill='%233c6c35'/%3E%3Ccircle cx='42' cy='30' r='5' fill='%233c6c35'/%3E%3Cpath d='M25 43q8 4 15 0' stroke='%236c522d' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=0.9.16">
+  <link rel="stylesheet" href="./interface.css?v=0.9.16">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <main>
+      <div id="game-stage" class="game-stage" aria-busy="true">
+        <div class="battle-field"><canvas id="game" width="800" height="600" tabindex="0" aria-label="五行九列草坪战场，按1到6选择植物，点击格子种植，点击阳光收集"></canvas></div>
+        <div id="hud" class="hud" hidden>
+          <div id="sun-bank" class="sun-bank" aria-label="当前阳光"><span id="resource-name" class="resource-name">阳光</span><img class="sun-emblem" src="./assets/sprites-v1/sun.webp" alt="" draggable="false"><output id="sun-count">250</output></div>
+          <div id="seed-bank" class="seed-bank" role="group" aria-label="植物卡牌"></div>
+          <div class="tools"><button id="shovel" class="tool-button" type="button" title="铲子：点击植物移除；按7或E选择" aria-label="选择铲子"><img src="./assets/classic/Shovel.png" alt=""><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M42 7l13 13-8 8-13-13z" fill="#9d4635" stroke="#412b1f" stroke-width="3"/><path d="M39 22L22 40" stroke="#8f6a3e" stroke-width="8"/><path d="M22 31l12 12-15 15Q4 61 7 46z" fill="#c8ccbd" stroke="#4a4d40" stroke-width="3"/></svg><span>铲子</span></button></div>
+        </div>
+        <button id="pause" class="tool-button pause-button" type="button" title="空格或Esc暂停" aria-label="游戏菜单"><span>菜单</span></button>
+
+        <div id="lane-announcement" class="sr-only" role="status" aria-live="polite"></div>
+
+        <div id="loading" class="screen loading-screen"><div class="loading-panel"><div class="loading-sun"><img src="./assets/sprites-v1/sun.webp" alt=""></div><h1>奶娃正在集合</h1><p id="load-message">正在铺好草坪、准备角色素材…</p><div class="loading-track"><i></i></div><button id="reload" class="wood-button" hidden>重新加载</button></div></div>
+
+        <div id="home-screen" class="screen" hidden>
+          <section class="home-panel home-layout" aria-label="游戏主菜单">
+            <div class="home-copy">
+              <div class="home-title"><p>草坪试炼</p><h1>奶娃大战僵尸</h1></div>
+              <nav class="home-nav" aria-label="游戏入口">
+                <button id="start" class="ui-button primary home-start" type="button"><span>开始守草坪</span><b aria-hidden="true">›</b></button>
+                <button id="choose-level" class="ui-button secondary" type="button">选择关卡 <span id="home-progress">1 / 9</span></button>
+                <button id="home-help" class="ui-button secondary" type="button">玩法图鉴</button>
+                <button id="home-settings-entry" class="ui-button secondary" type="button">游戏设置</button>
+              </nav>
+              <div id="career-summary" class="career-summary"></div>
+            </div>
+            <div class="home-cast" aria-hidden="true">
+              <img class="cast-sunflower" src="./assets/sprites-v2/sunflower.webp" alt="">
+              <img class="cast-shooter" src="./assets/sprites-v2/shooter.webp" alt="">
+              <img class="cast-dog" src="./assets/sprites-v1/dog.webp" alt="">
+            </div>
+          </section>
+        </div>
+
+        <div id="levels-screen" class="screen" hidden>
+          <section class="levels-layout" aria-labelledby="levels-title">
+            <header class="level-header">
+              <button id="levels-back" class="ui-button secondary" type="button">‹ 主菜单</button>
+              <h2 id="levels-title">选择关卡</h2>
+            </header>
+            <div class="level-scroll">
+              <p class="menu-subtitle">通关并领奖后解锁下一关。奶狗全员待命通关，可获得「满守」。</p>
+              <div id="level-list" class="level-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <div id="prepare-screen" class="screen" hidden>
+          <section class="prep-layout" aria-labelledby="prepare-title">
+            <header class="prep-header">
+              <button id="prepare-back" class="ui-button secondary" type="button">‹ 返回</button>
+              <div><p id="prepare-level"></p><h2 id="prepare-title" tabindex="-1">选择出战植物</h2></div>
+              <span class="prep-sun"><img src="./assets/sprites-v1/sun.webp" alt=""><span>开局阳光 <b id="prepare-sun"></b></span></span>
+            </header>
+            <div class="prep-scroll" id="prepare-scroll">
+              <div class="prep-deck">
+                <div class="prep-deck-title"><h3>出战顺序</h3><span id="prepare-count"></span><small id="prepare-deck-note"></small></div>
+                <div id="prepare-slots" class="prep-slots" role="group" aria-label="出战顺序，点卡移除"></div>
+                <div id="prepare-support" class="prep-support" hidden><img alt=""><span>花盆 <span id="prepare-pot-cost" class="prep-pot-cost"></span><b>自动携带</b></span></div>
+              </div>
+              <div class="prep-body">
+                <section class="prep-library" aria-labelledby="prepare-library-title">
+                  <div class="prep-section-title"><h3 id="prepare-library-title">可选植物</h3><span>点卡选用，再点移除</span><button id="prepare-detail-jump" class="ui-button secondary" type="button">植物详情 ↓</button></div>
+                  <div id="prepare-cards" class="prep-cards" role="group" aria-label="可选植物"></div>
+                </section>
+                <div class="prep-sidebar">
+                  <section id="prepare-inspect" class="prep-inspect" aria-labelledby="prepare-inspect-title">
+                    <h3 id="prepare-inspect-title">植物详情</h3>
+                    <div id="prepare-detail" class="prep-detail"></div>
+                  </section>
+                  <aside class="prep-scout" aria-labelledby="prepare-enemy-title">
+                    <div class="prep-section-title"><h3 id="prepare-enemy-title">来袭阵容</h3><span id="prepare-waves"></span></div>
+                    <ul id="prepare-enemies" class="prep-enemies"></ul>
+                    <div class="prep-field">
+                      <img id="prepare-map" alt="本关地形概览">
+                      <ul id="prepare-terrain" class="prep-terrain" aria-label="地形图例"></ul>
+                      <p id="prepare-subtitle"></p>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+            <footer class="prep-footer">
+              <p id="prepare-message" role="status"></p>
+              <div class="prep-presets"><button id="prepare-preset" class="ui-button secondary" type="button">推荐阵容</button><button id="prepare-alternate" class="ui-button secondary" type="button" hidden>奶包埋伏</button><button id="prepare-ice" class="ui-button secondary" type="button" hidden>冰控阵容</button></div>
+              <button id="prepare-start" class="ui-button primary prep-start" type="button" disabled>开始布防 <span aria-hidden="true">›</span></button>
+            </footer>
+          </section>
+        </div>
+        <div id="pause-screen" class="screen" hidden>
+          <section class="menu-panel compact-panel"><span class="eyebrow">暂停一下</span><h2>草坪等你回来</h2><p id="pause-detail" class="menu-subtitle"></p><button id="resume" class="wood-button primary" type="button">继续守草坪 →</button><button id="restart" class="ui-button danger" type="button">重新开始本关</button><button id="pause-settings" class="ui-button secondary" type="button">游戏设置</button><button id="pause-help" class="ui-button secondary" type="button">玩法图鉴</button><button id="pause-home" class="ui-button quiet" type="button">返回主菜单</button></section>
+        </div>
+
+
+        <div id="reward-screen" class="screen reward-screen" hidden>
+          <div class="reward-rays" aria-hidden="true"></div>
+          <div class="reward-content">
+            <p class="reward-heading" id="reward-heading">你获得了新植物！</p>
+            <button id="reward-open" type="button" class="reward-open">点击领取新植物</button>
+            <div class="reward-seed"><strong id="reward-card-name"></strong><img id="reward-card-image" alt="新植物"><div id="reward-seed-role"></div><span id="reward-cost"></span></div>
+            <div id="reward-details" hidden><h2 id="reward-plant-name"></h2><p id="reward-plant-role"></p><button id="reward-claim" type="button" class="wood-button primary">收下植物 →</button><p id="reward-confirmation" role="status" hidden></p><button id="reward-next" type="button" class="wood-button primary" hidden>下一张 →</button></div>
+          </div>
+        </div>
+        <div id="result-screen" class="screen" hidden>
+          <section class="menu-panel result-panel"><span id="result-eyebrow" class="eyebrow">试炼结果</span><div class="result-art" aria-hidden="true"><img src="./assets/sprites-v2/sunflower.webp" alt=""><span id="result-icon" class="result-icon">✦</span></div><h2 id="result-title"></h2><p id="result-description" class="menu-subtitle"></p><p id="result-context" class="result-context" hidden></p><div id="result-board" class="result-board" hidden></div><div id="result-stats" class="result-stats"></div><div id="result-reward" class="result-reward" hidden><h3>本关新植物</h3><div id="result-reward-cards" class="result-reward-cards"></div></div><div id="ending-credits" class="ending-credits" hidden><h3>草坪试炼 · 制作说明</h3><p>策划与实现：奶娃草坪试炼小组<br>美术：项目内奶娃角色与经典草坪素材<br>声音：项目内配乐、原版采样与用户提供音效<br>特别感谢：每一次试玩、每一份反馈</p><p class="ending-thanks">奶狗们把门守住了。谢谢你和奶娃一起走到这里。</p></div><button id="result-retry" class="wood-button retry-button" type="button" hidden></button><button id="result-primary" class="wood-button primary" type="button"></button><button id="result-help" class="text-button" type="button" hidden>本关布防提示</button><button id="result-home" class="text-button" type="button">返回选关</button></section>
+        </div>
+      </div>
+
+      <div class="game-bottom"><div class="status-copy"><span id="level-label" class="level-label">草坪试炼</span><div id="wave-banner" class="wave-banner" aria-live="polite"></div><div id="toast" class="toast" role="status"></div><span id="context-hint">收集阳光，种下奶娃，守住家门。</span></div><div id="battle-progress" class="battle-progress" hidden><div class="battle-status"><strong id="battle-wave"></strong><span id="battle-copy" title="当前波次 · 已击败僵尸 / 全关总数">准备迎敌</span><span id="dog-count" title="未出动的奶狗 / 本关防线">奶狗 0/0</span></div><div id="battle-meter" class="battle-meter" role="progressbar" aria-label="清除僵尸进度" aria-valuemin="0" aria-valuemax="100"><i id="battle-fill"></i></div></div><div id="battle-actions" class="battle-actions" hidden><button id="retry-ready" class="hud-action retry-ready" type="button" hidden>开始本波</button><button id="next-wave" class="hud-action" type="button" title="提前召唤下一波：不跳过也不丢失敌人">提前来怪</button><button id="speed-toggle" class="hud-action" type="button" aria-pressed="false" title="切换 1× / 2× 速度">1× 速度</button><button id="hud-sound" class="hud-action sound-action" type="button" aria-label="静音"></button></div><div class="keyboard-hint"><kbd>C</kbd> 收取全部阳光 <span>·</span> <kbd>Esc</kbd> 取消 <span>·</span> <kbd>空格</kbd> 暂停</div></div>
+      <p id="rotate-note" role="status" hidden>请转为横屏，再开始或继续战斗。</p>
+
+    </main>
+    <footer class="page-footer"><span>v0.9.16 · 单机试玩</span></footer>
+  </div>
+
+  <dialog id="help-dialog" class="help-dialog">
+    <header class="dialog-header"><h2 id="guide-title">玩法图鉴</h2><button id="help-close" class="ui-button secondary" type="button" aria-label="关闭玩法说明">关闭</button></header>
+    <nav id="guide-scope" class="guide-scope" aria-label="图鉴分类">
+      <button type="button" id="guide-stage" class="ui-button secondary" aria-pressed="false" hidden>本关必看</button>
+      <button type="button" id="guide-all" class="ui-button secondary" aria-pressed="false">植物</button>
+      <button type="button" id="guide-enemies-tab" class="ui-button secondary" aria-pressed="false">僵尸</button>
+      <button type="button" id="guide-quick" class="ui-button secondary" aria-pressed="false">快速上手</button>
+    </nav>
+    <div class="dialog-content"><ul id="guide-tips" class="guide-tips" hidden></ul>
+    <div id="guide-rules" class="help-steps"><p><b>01</b><span><strong>先收集阳光</strong>点击阳光收取一颗，按 C 收取当前全部。设置中可开启自动收集。阳光够、卡牌冷却好才能种植。</span></p><p><b>02</b><span><strong>选卡，再点格子</strong>奶葵放后排，射手负责输出，奶蛋挡在前面，奶刺向同行发射尖刺。右键、Esc 或再次点卡牌取消。按住 Shift 可连续种植。</span></p><p><b>03</b><span><strong>提前准备强攻行</strong>行边箭头和标签会提前提示强攻行。奶包埋下14秒后就绪，奶瓜和奶噬可以站在奶蛋后一格，够得到正在啃奶蛋的僵尸。种植预览会显示范围。</span></p><p><b>04</b><span><strong>奶狗是最后一道防线</strong>每行只能冲出一次。左侧行号旁会显示该行奶狗待命/已用；用完后再被僵尸闯入家门，就会失败。</span></p></div>
+    <div id="guide-plants" class="guide-layout"><div id="plant-guide" class="plant-guide"></div><aside id="plant-detail" class="plant-detail" aria-live="polite" hidden></aside></div>
+    <div id="guide-enemies" class="guide-enemies" hidden></div></div>
+    <footer class="dialog-footer"><button id="help-done" class="ui-button primary" type="button">完成</button></footer>
+  </dialog>
+  <dialog id="settings-dialog" class="help-dialog settings-dialog">
+    <header class="dialog-header"><h2>游戏设置</h2><button id="settings-close" class="ui-button secondary" type="button">关闭</button></header>
+    <div class="dialog-content settings-content">
+    <section class="settings-group"><h3 class="settings-section">声音</h3><button id="sound-toggle" class="ui-button secondary sound-control" type="button" aria-label="关闭声音"></button>
+    <label class="range-setting" for="music-volume"><span>背景音乐</span><output id="music-value" for="music-volume">35%</output><input id="music-volume" type="range" min="0" max="100" value="35"></label>
+    <label class="range-setting" for="sfx-volume"><span>游戏音效</span><output id="sfx-value" for="sfx-volume">80%</output><input id="sfx-volume" type="range" min="0" max="100" value="80"></label></section>
+    <section class="settings-group"><h3 class="settings-section">操作</h3><label class="effects-setting"><input id="auto-sun" type="checkbox"><span><strong>自动收集阳光</strong><small>阳光落下后自动拾取，仍可手动提前收集。</small></span></label></section>
+    <section class="settings-group"><h3 class="settings-section">画面</h3><label class="effects-setting"><input id="reduced-effects" type="checkbox"><span><strong>减少特效</strong><small>关闭伤害飘字、细小粒子和震屏，保留轻微待机动作及告急提示。</small></span></label></section>
+    <section class="settings-group"><h3 class="settings-section">战绩</h3><p id="career-detail" class="career-detail"></p><p class="help-small">音量、特效与累计战绩会自动保存在当前浏览器。战斗中点扬声器可一键切换声音。</p></section>
+    <section class="settings-group settings-backup"><h3 class="settings-section">进度备份</h3>
+      <div class="backup-actions">
+        <section><h4>导出</h4><button id="export-save" class="ui-button secondary" type="button">生成进度码</button><button id="download-save" class="ui-button quiet" type="button">下载备份</button></section>
+        <section><h4>导入</h4><button id="read-save-file" class="ui-button secondary" type="button">打开备份</button><button id="import-save" class="ui-button danger" type="button">导入进度码</button></section>
+        <input id="save-file" type="file" accept=".txt,text/plain" hidden>
+      </div>
+      <label class="save-label" for="save-code">进度码</label>
+      <textarea id="save-code" class="save-code" rows="3" spellcheck="false" placeholder="生成进度码，或粘贴已有进度码。"></textarea>
+      <button id="copy-save" type="button" class="ui-button secondary" hidden>复制进度码</button>
+      <p id="save-code-status" class="help-small" role="status" hidden></p>
+    </section></div>
+    <footer class="dialog-footer"><button id="settings-done" class="ui-button primary" type="button">完成</button></footer>
+  </dialog>
+  <dialog id="confirm-dialog" class="help-dialog confirm-dialog">
+    <h2>重新开始本关？</h2><p class="menu-subtitle">当前阳光、植物、冷却和波次进度都会清零，且不会返还奖励。</p><button id="confirm-restart" class="ui-button danger" type="button">确认重新开始</button><button id="confirm-cancel" class="ui-button secondary" type="button">继续本局</button>
+  </dialog>
+  <script type="module" src="./js/app.mjs?v=0.9.16"></script>
+</body>
+</html>

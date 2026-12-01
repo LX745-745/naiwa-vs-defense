@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>奶娃大战僵尸 · 草坪试炼 — 九关网页塔防</title>
+<meta name="description" content="奶娃大战僵尸 · 草坪试炼：原生 Canvas 2D 的网页塔防二创，9 关 70 波、18 种植物、0 依赖、135 项自动测试与 27 局平衡模拟。">
+<meta property="og:title" content="奶娃大战僵尸 · 草坪试炼">
+<meta property="og:description" content="九关网页塔防：9 关 / 70 波 / 18 种植物，原生 Canvas 2D，无构建、无依赖。">
+<meta property="og:image" content="media/hero-battle.jpg">
+<style>
+  :root{
+    --ink:#10241a; --ink-2:#1b3f2b; --paper:#f7f1e2; --paper-2:#efe6d3;
+    --gold:#e8b04b; --gold-2:#f5d78e; --leaf:#3da639; --muted:#6b7f70;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* hero */
+  header{
+    background:
+      radial-gradient(120% 90% at 80% 0%, #24543a 0%, transparent 60%),
+      linear-gradient(180deg,#0d2218 0%, #12301f 55%, #0d2218 100%);
+    color:var(--paper); padding:56px 0 0; overflow:hidden;
+  }
+  .brandline{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.16em;color:#a9c9b3;text-transform:uppercase}
+  .brandline span{width:26px;height:2px;background:var(--gold);display:inline-block}
+  h1{font-size:clamp(34px,6.4vw,64px);line-height:1.12;letter-spacing:.02em;margin:14px 0 18px;font-weight:800}
+  h1 em{font-style:normal;color:var(--gold-2)}
+  .lede{font-size:clamp(15px,2.1vw,19px);color:#d8e6da;max-width:680px}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+  .pill{border:1px solid #3d6b4d;color:#cfe3d6;border-radius:999px;padding:6px 14px;font-size:13px;background:rgba(255,255,255,.04)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;white-space:nowrap;
+    font-size:16px;font-weight:700;text-decoration:none;transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:linear-gradient(180deg,#f7d78e,#e8b04b);color:#3a2a0c;box-shadow:0 10px 24px rgba(232,176,75,.28)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:var(--paper);border:1px solid #4a7a5b}
+  .hero-shot{position:relative;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.4)}
+  .hero-shot img{width:100%}
+  .cap{font-size:13px;color:#93ac99;padding:10px 2px 22px;text-align:center;background:transparent}
+
+  /* sections */
+  section{padding:64px 0}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+  h2{font-size:clamp(24px,3.6vw,34px);margin:6px 0 10px;letter-spacing:.01em}
+  .sub{color:var(--muted);max-width:720px;margin-bottom:28px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;border:1px solid #e2d8c4;border-radius:16px;padding:22px 24px;box-shadow:0 8px 24px rgba(16,36,26,.06)}
+  .card b{display:block;font-size:30px;line-height:1.2;color:#1c4a30}
+  .card small{color:var(--muted);font-size:13px}
+  .card p{margin-top:10px;font-size:14px;color:#40544a}
+
+  .shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  figure{background:#fff;border:1px solid #e2d8c4;border-radius:14px;overflow:hidden;box-shadow:0 10px 28px rgba(16,36,26,.07)}
+  figure img{width:100%}
+  figcaption{padding:10px 14px 12px;font-size:13px;color:#4d6157;background:#fff}
+
+  .detail{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .detail figure img{background:#0d2218}
+
+  .flowbox{margin-top:22px;border-radius:16px;overflow-x:auto;border:1px solid #26392f;-webkit-overflow-scrolling:touch}
+  .flowbox img{min-width:860px}
+
+  .stats{background:var(--ink);color:var(--paper);border-radius:20px;padding:36px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .stats div b{display:block;font-size:clamp(26px,4vw,38px);color:var(--gold-2);line-height:1.2}
+  .stats div small{color:#a9c9b3;font-size:13px}
+
+  pre{background:#0d2218;color:#e9f0e4;border-radius:14px;padding:20px 22px;overflow:auto;font-size:14px;line-height:1.7;
+      font-family:"JetBrains Mono",Consolas,"Cascadia Mono",monospace}
+  pre span{color:#8fbf9c}
+  .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+  ul.tight{margin:6px 0 0;padding-left:20px;font-size:15px;color:#40544a}
+  ul.tight li{margin-bottom:8px}
+  .limits{background:#fff5e3;border:1px solid #ecd6ab;border-radius:16px;padding:22px 24px}
+  .limits h3{font-size:17px;margin-bottom:10px;color:#6b4a12}
+  .limits li{font-size:14px;color:#5a4a2c;margin-bottom:8px}
+
+  footer{background:#0d2218;color:#93ac99;padding:34px 0 42px;font-size:13px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  footer a{color:#cfe3d6;text-decoration:none;border-bottom:1px solid #3d6b4d}
+
+  @media (max-width:820px){
+    section{padding:46px 0}
+    .cards{grid-template-columns:1fr}
+    .shotgrid,.detail,.cols{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr;padding:26px 22px}
+    h1{font-size:34px}
+    .cta .btn{flex:1 1 auto;justify-content:center;font-size:14px;padding:12px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brandline"><span></span>naiwa-vs · 网页塔防</div>
+    <h1>奶娃大战僵尸<br><em>草坪试炼</em></h1>
+    <p class="lede">九关、十八种奶娃植物的中文二创塔防。原生 ES Modules + Canvas 2D，无打包、无第三方依赖，克隆下来 <b>npm start</b> 就能玩。</p>
+    <div class="facts">
+      <span class="pill">9 关 · 70 波</span>
+      <span class="pill">18 种植物 · 5 类僵尸</span>
+      <span class="pill">草坪 / 夜晚 / 水池 / 屋顶 / 迷雾</span>
+      <span class="pill">135 项自动测试通过</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="./dist/index.html">▶ 在线试玩</a>
+      <a class="btn btn-ghost" href="__REPO__">GitHub 源码与下载</a>
+      <a class="btn btn-ghost" href="#start">快速开始</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-shot"><img src="media/hero-battle.jpg" alt="第 5 关实机战斗画面：五行草坪、卡槽与护甲僵尸"></div>
+    <p class="cap">第 5 关「滚磁反攻」第 7/9 波实机截图 · v0.9.16</p>
+  </div>
+</header>
+
+<section id="value">
+  <div class="wrap">
+    <div class="eyebrow">为什么值得打开</div>
+    <h2>不是界面演示，是能通九关的完整工程</h2>
+    <p class="sub">从主菜单到结算全部打通：备战选卡、阳光经济、护甲结算、检查点重试、本地存档都在规则层实现，并且能脱离浏览器跑平衡模拟。</p>
+    <div class="cards">
+      <div class="card"><b>70</b><small>波进攻</small><p>九关逐关加码，前四关护甲递增，后五关换地形换规则。</p></div>
+      <div class="card"><b>18</b><small>种植物</small><p>产阳光、单体、穿透、跳砸、滚撞、减速、吸甲、夜战照明各有分工。</p></div>
+      <div class="card"><b>0</b><small>第三方依赖</small><p><code>package.json</code> 没有 dependencies，Node 22 起一个静态服务即可。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shots" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="eyebrow">实际成果</div>
+    <h2>同一版本、同一套 UI 的真实截图</h2>
+    <p class="sub">桌面 1440×900、竖屏 390×844、横屏 844×390，全部由脚本实机采集，未做修图。</p>
+    <div class="shotgrid">
+      <figure><img src="media/home.jpg" alt="主菜单"><figcaption>主菜单：九关进度、累计击败、图鉴与设置</figcaption></figure>
+      <figure><img src="media/prepare.jpg" alt="备战选卡"><figcaption>备战：卡槽按点选顺序装载，右侧是本关来敌与布防提示</figcaption></figure>
+      <figure><img src="media/night.jpg" alt="夜晚关卡"><figcaption>第 6 关夜晚：夜露 20 阳光一颗，月酪灯撑后排供给</figcaption></figure>
+      <figure><img src="media/result-retry.jpg" alt="失守结算"><figcaption>失守结算：标出失守行与补防列，可 +150 阳光重试</figcaption></figure>
+    </div>
+    <div class="detail">
+      <figure><img src="media/zoom-cardbar.png" alt="卡面细节"><figcaption>卡面：名称、数字键 1–6、立绘、阳光费用，冷却走立绘中央</figcaption></figure>
+      <figure><img src="media/zoom-plants.png" alt="植物与弹道"><figcaption>奶葵产阳光，奶豆射手蓄力后吐出奶豆</figcaption></figure>
+    </div>
+    <div class="flowbox"><img src="media/flow.png" alt="一局的完整流程：主菜单 → 选关 → 备战 → 战斗 → 结算"></div>
+    <p class="cap" style="color:#6b7f70;text-align:left;padding-top:8px">窄屏可左右滑动查看完整流程图</p>
+  </div>
+</section>
+
+<section id="result">
+  <div class="wrap">
+    <div class="eyebrow">实测</div>
+    <h2>2026-12-01 本机跑出来的数字</h2>
+    <p class="sub">不是"预计"或"设计目标"：下面的数字来自这次提交代码的真实运行日志。</p>
+    <div class="stats">
+      <div><b>135/135</b><small>自动测试通过 · 1.07 s</small></div>
+      <div><b>27/27</b><small>平衡模拟通关 · 9 关 × 3 种子</small></div>
+      <div><b>11/11</b><small>实机首关击败 · 用时 1:22</small></div>
+      <div><b>0</b><small>运行时控制台错误</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap cols">
+    <div>
+      <div class="eyebrow">快速开始</div>
+      <h2>两条命令，本地就能玩</h2>
+      <p class="sub">需要 Node.js 22+，无需 <code>npm install</code>。Windows 也可以直接双击仓库里的 <code>开始游戏.cmd</code>。</p>
+<pre><span># 1. 克隆</span>
+git clone __REPO__.git
+cd naiwa-vs-defense
+
+<span># 2. 启动（等价于 node scripts/serve.mjs）</span>
+npm start
+<span># 打开 http://127.0.0.1:4173/</span>
+
+<span># 可选：跑验证</span>
+npm run check
+npm test
+npm run balance</pre>
+      <p class="sub" style="margin-top:16px">别直接双击 <code>index.html</code>：ES Modules 需要 HTTP 服务。</p>
+    </div>
+    <div class="limits">
+      <h3>先说清边界</h3>
+      <ul>
+        <li><b>桌面优先</b>：竖屏只能浏览与备战，开战要转横屏；横屏触控仅浏览器模拟验证。</li>
+        <li><b>数值是原创改编</b>：波次、护甲、价格未逐项对齐 2009 原版时序。</li>
+        <li><b>存档在本地</b>：localStorage 单设备，首次进入不落盘，换设备用进度码。</li>
+        <li><b>音频自制</b>：不含原版 BGM，配乐为项目编排的 80 秒循环。</li>
+        <li><b>非商业同人</b>：与 PopCap / EA 无关联，仓库不含原版美术与音频。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>奶娃大战僵尸 · 草坪试炼 v0.9.16 · 代码 MIT · 非商业同人作品</span>
+    <span><a href="__REPO__">源码仓库</a> · <a href="./dist/index.html">直接开玩</a> · <a href="__REPO__/blob/main/NOTICE.md">素材授权说明</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
+
+
